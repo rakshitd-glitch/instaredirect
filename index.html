@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting from Meta</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 25px;
+            animation: scaleIn 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .success-icon svg {
+            width: 45px;
+            height: 45px;
+            stroke: white;
+            stroke-width: 3;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .message {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .open-browser-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .open-browser-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .open-browser-btn:active {
+            transform: translateY(0);
+        }
+
+        .info-text {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #999;
+        }
+
+        /* Fallback message */
+        .fallback-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .fallback-message.show {
+            display: block;
+        }
+
+        .url-box {
+            background: #f8f8f8;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 12px;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-icon">
+            <svg viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+        
+        <h1>Redirecting from Meta Successful!</h1>
+        
+        <div id="instaBrowserContent" style="display: none;">
+            <p class="message">
+                Click below to open in your phone's default browser for the best experience.
+            </p>
+            
+            <button class="open-browser-btn" onclick="openInBrowser()">
+                🌐 Play in Phone Browser
+            </button>
+            
+            <p class="info-text">This will open in your default browser</p>
+        </div>
+    </div>
+
+    <script>
+        function openInBrowser() {
+            // Get the current URL or set your destination URL here
+            const currentUrl = window.location.href;
+            
+            // You can change this to any URL you want users to be redirected to
+            // For example: const destinationUrl = "https://yourwebsite.com";
+            const destinationUrl = currentUrl;
+            
+            const ua = navigator.userAgent || navigator.vendor || window.opera;
+            
+            // For Instagram on Android
+            if (/android/i.test(ua)) {
+                // Intent URL forces Android to open in default browser
+                const intentUrl = `intent://${destinationUrl.replace(/^https?:\/\//, '')}#Intent;scheme=https;action=android.intent.action.VIEW;end;`;
+                window.location.href = intentUrl;
+            } 
+            // For Instagram on iOS
+            else if (/iPad|iPhone|iPod/.test(ua)) {
+                // Try to open in Safari
+                window.location.href = `x-safari-${destinationUrl}`;
+                
+                // Fallback: open in new window which prompts to open in Safari
+                setTimeout(() => {
+                    window.open(destinationUrl, '_blank');
+                }, 500);
+            }
+            else {
+                // Fallback for other browsers
+                window.open(destinationUrl, '_blank');
+            }
+        }
+        
+        // Detect if in Instagram's in-app browser and show button
+        window.addEventListener('load', function() {
+            const ua = navigator.userAgent || navigator.vendor || window.opera;
+            const isInstagram = (ua.indexOf('Instagram') > -1);
+            
+            if (isInstagram) {
+                // Show the button only in Instagram browser
+                document.getElementById('instaBrowserContent').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
+

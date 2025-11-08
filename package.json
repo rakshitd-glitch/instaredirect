@@ -1,0 +1,16 @@
+{
+  "name": "instaredirect",
+  "version": "1.0.0",
+  "description": "Instagram redirect page",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["instagram", "redirect"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
+
